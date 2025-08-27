@@ -1,13 +1,155 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.gradient-bg {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.domain-card {
+  transition: all 0.3s ease;
+}
+
+.domain-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.countdown-number {
+  font-size: 3.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 500px;
+}
+
+/* Enhanced animations for About component */
+.shadow-3xl {
+  box-shadow: 0 35px 60px -15px rgba(126, 34, 206, 0.5);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(126, 34, 206, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(126, 34, 206, 0.8);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Hover effects for cards */
+.hover-glow:hover {
+  box-shadow: 0 0 25px rgba(126, 34, 206, 0.6);
+}
+
+/* Gradient text effect */
+.gradient-text {
+  background: linear-gradient(135deg, #7E22CE 0%, #3B82F6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Enhanced animations for tabs */
+.tab-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.tab-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms, transform 500ms;
+}
+
+.tab-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tab-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 500ms, transform 500ms;
+}
+
+/* Glow effect for active tab */
+.glow-effect {
+  box-shadow: 0 0 15px rgba(126, 34, 206, 0.5);
+}
+
+/* Hover effects for tabs */
+.tab-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(126, 34, 206, 0.15);
+}
+
+/* Pulse animation for tab indicators */
+@keyframes pulse-tab {
+  0% {
+    box-shadow: 0 0 0 0 rgba(126, 34, 206, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(126, 34, 206, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(126, 34, 206, 0);
+  }
+}
+
+.pulse-tab {
+  animation: pulse-tab 2s infinite;
+}
+
+/* Floating animation for content */
+@keyframes float-content {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float-content {
+  animation: float-content 6s ease-in-out infinite;
 }
