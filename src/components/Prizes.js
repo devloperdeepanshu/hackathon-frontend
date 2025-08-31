@@ -15,38 +15,49 @@ function Prizes() {
   ];
 
   return (
-    <section id="prizes" className="py-20 bg-white">
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl font-bold text-center mb-4 animate-slide-up">REWARDS AWAIT</h2>
-        <div className="w-20 h-1 bg-blue-500 mx-auto mb-12 animate-fade-in"></div>
-        <p className="text-center max-w-2xl mx-auto mb-16 text-lg animate-slide-up">
+    <section id="prizes" className="py-20 relative bg-black text-white overflow-hidden">
+      {/* Subtle neon background glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.1),transparent)]"></div>
+
+      <div className="container mx-auto px-6 relative z-10">
+        <h2 className="text-4xl font-bold text-center mb-4 text-purple-300 drop-shadow-[0_0_15px_rgba(168,85,247,0.9)] animate-slide-up">
+          REWARDS AWAIT
+        </h2>
+        <div className="w-24 h-1 bg-purple-400 mx-auto mb-12 rounded-full shadow-[0_0_12px_rgba(168,85,247,1)] animate-fade-in"></div>
+        <p className="text-center max-w-2xl mx-auto mb-16 text-lg text-purple-200 drop-shadow-[0_0_8px_rgba(168,85,247,0.7)] animate-slide-up">
           Over Rs50,000 in prizes plus exclusive opportunities with our sponsor companies.
         </p>
-        
+
+        {/* Main Prizes */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           {mainPrizes.map((prize, index) => (
             <div 
               key={index} 
-              className="text-center p-8 rounded-xl bg-gradient-to-br from-blue-50 to-purple-50 shadow-lg border border-blue-100 transform hover:scale-105 transition-all duration-300 animate-slide-up"
+              className="relative text-center p-8 rounded-2xl bg-black/70 border border-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.5)]
+                         transform transition-all duration-300 hover:scale-105 hover:-translate-y-2
+                         hover:shadow-[0_0_25px_rgba(168,85,247,1),0_0_40px_rgba(59,130,246,0.7)] animate-slide-up"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="text-5xl font-bold text-blue-600 mb-4 animate-bounce">{prize.position}</div>
-              <h3 className="text-xl font-bold mb-2 text-gray-800">{prize.title}</h3>
-              <p className="text-gray-600">{prize.description}</p>
+              <div className="text-5xl font-bold text-purple-400 mb-4 animate-bounce drop-shadow-[0_0_15px_rgba(168,85,247,0.9)]">{prize.position}</div>
+              <h3 className="text-2xl font-bold mb-2 text-purple-200 drop-shadow-[0_0_12px_rgba(168,85,247,0.9)]">{prize.title}</h3>
+              <p className="text-purple-300 drop-shadow-[0_0_8px_rgba(168,85,247,0.7)]">{prize.description}</p>
             </div>
           ))}
         </div>
-        
+
+        {/* Special Prizes */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {specialPrizes.map((prize, index) => (
             <div 
               key={index} 
-              className="text-center p-6 rounded-xl bg-white shadow-md border border-blue-100 transform hover:-translate-y-2 transition-all duration-300 animate-slide-up"
-              style={{ animationDelay: `${index * 0.2 + 0.3}s` }}
+              className="relative text-center p-6 rounded-2xl bg-black/70 border border-purple-500 shadow-[0_0_10px_rgba(168,85,247,0.5)]
+                         transform transition-all duration-300 hover:scale-105 hover:-translate-y-2
+                         hover:shadow-[0_0_25px_rgba(168,85,247,1),0_0_40px_rgba(59,130,246,0.7)] animate-slide-up"
+              style={{ animationDelay: `${index * 0.15 + 0.3}s` }}
             >
-              <div className="text-4xl mb-4 animate-float">{prize.icon}</div>
-              <h3 className="text-xl font-bold mb-2 text-gray-800">{prize.title}</h3>
-              <p className="text-gray-600">{prize.description}</p>
+              <div className="text-4xl mb-4 animate-float drop-shadow-[0_0_15px_rgba(168,85,247,0.9)]">{prize.icon}</div>
+              <h3 className="text-xl font-bold mb-2 text-purple-200 drop-shadow-[0_0_12px_rgba(168,85,247,0.9)]">{prize.title}</h3>
+              <p className="text-purple-300 drop-shadow-[0_0_8px_rgba(168,85,247,0.7)]">{prize.description}</p>
             </div>
           ))}
         </div>

@@ -40,49 +40,56 @@ function FAQ() {
   ];
 
   return (
-    <section id="faq" className="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl font-bold text-center mb-4 animate-slide-up">FAQ HUB</h2>
-        <div className="w-20 h-1 bg-blue-500 mx-auto mb-12 animate-fade-in"></div>
-        <p className="text-center max-w-2xl mx-auto mb-16 text-lg animate-slide-up">
+    <section id="faq" className="py-20 relative bg-black text-white overflow-hidden">
+      {/* subtle neon glow background */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.05),transparent)]"></div>
+
+      <div className="container mx-auto px-6 relative z-10">
+        <h2 className="text-4xl font-bold text-center mb-4 text-purple-300 drop-shadow-[0_0_15px_rgba(168,85,247,0.9)] animate-slide-up">
+          FAQ HUB
+        </h2>
+        <div className="w-24 h-1 bg-purple-400 mx-auto mb-12 rounded-full shadow-[0_0_12px_rgba(168,85,247,1)] animate-fade-in"></div>
+        <p className="text-center max-w-2xl mx-auto mb-16 text-lg text-purple-200 drop-shadow-[0_0_8px_rgba(168,85,247,0.7)] animate-slide-up">
           Find instant answers to all your questions about Smart Make-A-Thon 2025
         </p>
-        
-        <div className="max-w-3xl mx-auto">
+
+        <div className="max-w-3xl mx-auto space-y-4">
           {faqItems.map((item, index) => (
             <div 
               key={index} 
-              className={`faq-item mb-4 bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 animate-slide-up ${activeIndex === index ? 'active ring-2 ring-blue-500' : ''}`}
+              className={`faq-item relative bg-black/70 border border-purple-500 rounded-2xl shadow-[0_0_10px_rgba(168,85,247,0.5)]
+                          overflow-hidden transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(168,85,247,1)]
+                          ${activeIndex === index ? 'ring-2 ring-purple-400' : ''}`}
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <button 
-                className="w-full px-6 py-4 text-left font-medium flex justify-between items-center text-gray-800 hover:text-blue-600 transition-colors"
+                className="w-full px-6 py-4 text-left font-medium flex justify-between items-center text-purple-200 drop-shadow-[0_0_8px_rgba(168,85,247,0.7)] hover:text-purple-400 transition-colors"
                 onClick={() => toggleFAQ(index)}
               >
                 <span>{item.question}</span>
-                <span className="text-blue-500">{activeIndex === index ? '−' : '+'}</span>
+                <span className="text-purple-400">{activeIndex === index ? '−' : '+'}</span>
               </button>
               <div className={`overflow-hidden transition-all duration-300 ${activeIndex === index ? 'max-h-96' : 'max-h-0'}`}>
-                <div className="px-6 pb-4 text-gray-600">
+                <div className="px-6 pb-4 text-purple-300 drop-shadow-[0_0_6px_rgba(168,85,247,0.6)]">
                   {item.answer}
                 </div>
               </div>
             </div>
           ))}
         </div>
-        
+
         <div className="mt-16 text-center animate-slide-up">
-          <h3 className="text-xl font-bold mb-6 text-gray-800">Need Assistance?</h3>
-          <p className="mb-8 text-gray-600">Our team is ready to help — whether it's about registration, rules, or general queries.</p>
-          
+          <h3 className="text-2xl font-bold mb-6 text-purple-200 drop-shadow-[0_0_10px_rgba(168,85,247,0.9)]">Need Assistance?</h3>
+          <p className="mb-8 text-purple-300 drop-shadow-[0_0_8px_rgba(168,85,247,0.7)]">Our team is ready to help — whether it's about registration, rules, or general queries.</p>
+
           <div className="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-8">
-            <a href="mailto:iemsmartdevathon@gmail.com" className="flex items-center justify-center text-blue-600 hover:text-blue-800 transition-colors animate-float">
+            <a href="mailto:iemsmartdevathon@gmail.com" className="flex items-center justify-center text-purple-400 hover:text-purple-200 drop-shadow-[0_0_12px_rgba(168,85,247,0.9)] transition-colors animate-float">
               <span className="mr-2">✉️</span> Email Us
             </a>
-            <a href="#" className="flex items-center justify-center text-blue-600 hover:text-blue-800 transition-colors animate-float" style={{ animationDelay: '0.2s' }}>
+            <a href="#" className="flex items-center justify-center text-purple-400 hover:text-purple-200 drop-shadow-[0_0_12px_rgba(168,85,247,0.9)] transition-colors animate-float" style={{ animationDelay: '0.2s' }}>
               <span className="mr-2">💬</span> Join Discord
             </a>
-            <a href="#" className="flex items-center justify-center text-blue-600 hover:text-blue-800 transition-colors animate-float" style={{ animationDelay: '0.4s' }}>
+            <a href="#" className="flex items-center justify-center text-purple-400 hover:text-purple-200 drop-shadow-[0_0_12px_rgba(168,85,247,0.9)] transition-colors animate-float" style={{ animationDelay: '0.4s' }}>
               <span className="mr-2">📄</span> Brochure
             </a>
           </div>

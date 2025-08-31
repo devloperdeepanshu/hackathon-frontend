@@ -11,6 +11,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: black;
 }
 
 .gradient-bg {
@@ -152,4 +153,36 @@ body {
 
 .float-content {
   animation: float-content 6s ease-in-out infinite;
+}
+@layer utilities {
+  .text-neon {
+    text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #0ff, 0 0 40px #f0f;
+  }
+  .btn-neon {
+    box-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 40px #0ff;
+  }
+  .btn-neon-hover:hover {
+    box-shadow: 0 0 20px #0ff, 0 0 40px #0ff, 0 0 80px #0ff;
+  }
+}
+
+
+/* animations.css */
+.tab-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.tab-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 500ms ease;
+}
+.tab-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.tab-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 500ms ease;
 }

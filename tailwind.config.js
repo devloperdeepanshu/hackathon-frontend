@@ -6,15 +6,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#7E22CE',     // Purple from screenshot
-        secondary: '#3B82F6',   // Blue from screenshot
-        accent: '#F97316',      // Orange from screenshot
-        dark: '#0F172A',        // Dark blue/black from screenshot
-        light: '#F8FAFC',       // Light background
-        navy: '#1E293B',        // Navy blue from header
-        purple: {
-          950: '#1E1B4B',      // Dark purple from screenshot
-        }
+        primary: '#7E22CE',
+        secondary: '#3B82F6',
+        accent: '#F97316',
+        dark: '#0F172A',
+        light: '#F8FAFC',
+        navy: '#1E293B',
+        deepPurple: '#1E1B4B', // renamed to avoid overwriting Tailwind purple.950
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
@@ -27,6 +25,7 @@ module.exports = {
         'pulse-slow': 'pulse 3s infinite',
         'float': 'float 6s ease-in-out infinite',
         'glow': 'glow 2s ease-in-out infinite alternate',
+        'text-glow': 'textGlow 2s ease-in-out infinite alternate',
       },
       keyframes: {
         fadeIn: {
@@ -53,6 +52,10 @@ module.exports = {
         glow: {
           '0%': { boxShadow: '0 0 5px #7E22CE, 0 0 10px #7E22CE, 0 0 15px #7E22CE' },
           '100%': { boxShadow: '0 0 10px #7E22CE, 0 0 20px #7E22CE, 0 0 30px #7E22CE' },
+        },
+        textGlow: {
+          '0%': { textShadow: '0 0 5px #0ff, 0 0 10px #0ff' },
+          '100%': { textShadow: '0 0 20px #0ff, 0 0 40px #0ff' },
         },
       },
     },
